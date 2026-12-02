@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter Market — Anagram Auction</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <section id="screen-title" class="screen">
+    <p class="kicker">A WORD GAME ABOUT BUYING LETTERS</p>
+    <h1>LETTER<br>MARKET</h1>
+    <p class="tagline">Letters are for sale. Words pay the bills.</p>
+    <div class="twist">
+      <h2>The twist</h2>
+      <p>Every letter has a price. Rare letters cost more and score more — so a word is a
+      business: buy the letters you need, sell the word, and spend the coins on the next
+      one. A cheap word keeps you trading; a long word with a Q or a Z makes you rich.</p>
+    </div>
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li>You get 7 letter tiles and 24 coins. The round lasts 2 minutes.</li>
+        <li>Click tiles (or type letters) to build a word of 3–8 letters, then sell it.
+        A word in the wordbook pays its letter points — and half again in coins.</li>
+        <li>The market sells 3 letters at a time, priced by rarity. Click one to buy it
+        into your rack. The market restocks every 20 seconds.</li>
+        <li>Sold words are replaced with fresh tiles, so the rack never runs dry.
+        When the clock hits zero, your score is final.</li>
+      </ol>
+    </div>
+    <div class="controls">
+      <h2>Controls</h2>
+      <p><b>Mouse:</b> click rack tiles to build a word, click a market letter to buy it,
+      click <b>Sell word</b> to sell. <b>Keyboard:</b> type letters to build, Backspace to
+      take one back, Enter to sell, P to pause.</p>
+    </div>
+    <button id="start-button" class="big-button" data-action="start">Start the round — 2 minutes</button>
+    <p class="best-line">Best score so far: <span id="best-title">0</span></p>
+  </section>
+
+  <section id="screen-play" class="screen" hidden>
+    <header class="hud">
+      <div class="hud-clock"><span id="clock">2:00</span><div class="clock-bar"><div id="clock-fill"></div></div></div>
+      <div class="hud-stat">SCORE <b id="score">0</b></div>
+      <div class="hud-stat">COINS <b id="coins">24</b></div>
+      <div class="hud-stat">BEST <b id="best-play">0</b></div>
+      <button id="pause-button" class="small-button" data-action="pause">Pause (P)</button>
+    </header>
+    <div class="market">
+      <h2>The market <span id="restock">restocks in 20s</span></h2>
+      <div id="market-lots" class="lots"></div>
+    </div>
+    <div class="wordbar">
+      <div id="word" class="word" aria-live="polite"></div>
+      <div id="word-points" class="word-points"></div>
+      <button id="submit-button" class="big-button" data-action="submit">Sell word</button>
+      <button id="clear-button" class="small-button" data-action="clear">Clear</button>
+    </div>
+    <div id="rack" class="rack" aria-label="Your letter rack"></div>
+    <p id="message" class="message"></p>
+    <div class="sold">
+      <h2>Words sold</h2>
+      <ol id="sold-list"></ol>
+    </div>
+  </section>
+
+  <section id="screen-paused" class="screen" hidden>
+    <h2>Paused</h2>
+    <p>The clock is stopped. Your rack and coins are waiting.</p>
+    <button id="resume-button" class="big-button" data-action="resume">Resume</button>
+  </section>
+
+  <section id="screen-end" class="screen" hidden>
+    <h2>Time!</h2>
+    <p class="final-score">Final score: <b id="final-score">0</b></p>
+    <dl class="stats">
+      <div><dt>Words sold</dt><dd id="stat-words">0</dd></div>
+      <div><dt>Best word</dt><dd id="stat-best">—</dd></div>
+      <div><dt>Longest word</dt><dd id="stat-longest">0 letters</dd></div>
+      <div><dt>Coins left</dt><dd id="stat-coins">0</dd></div>
+      <div><dt>Best score</dt><dd id="stat-best-score">0</dd></div>
+    </dl>
+    <button id="again-button" class="big-button" data-action="again">Play again</button>
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
